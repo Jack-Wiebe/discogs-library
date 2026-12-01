@@ -1,0 +1,304 @@
+[
+  {
+    "id": 9000001,
+    "instance_id": 9100001,
+    "date_added": "2026-01-15T10:00:00-08:00",
+    "rating": 4,
+    "basic_information": {
+      "id": 9000001,
+      "resource_url": "https://api.discogs.com/releases/9000001",
+      "thumb": "https://i.discogs.com/thumb/9000001.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000001.jpeg",
+      "title": "Night Harbor",
+      "year": 1974,
+      "formats": [
+        { "name": "Vinyl", "qty": "2", "descriptions": ["LP", "Album"] }
+      ],
+      "labels": [
+        { "name": "Meridian", "catno": "MRD-1001" }
+      ],
+      "artists": [
+        { "name": "The Lanterns", "join": "" }
+      ],
+      "genres": ["Rock"],
+      "styles": ["Art Rock"]
+    }
+  },
+  {
+    "id": 9000002,
+    "instance_id": 9100002,
+    "date_added": "2026-02-03T09:30:00-08:00",
+    "rating": 0,
+    "basic_information": {
+      "id": 9000002,
+      "resource_url": "https://api.discogs.com/releases/9000002",
+      "thumb": "https://i.discogs.com/thumb/9000002.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000002.jpeg",
+      "title": "Salt Flats",
+      "year": 2019,
+      "formats": [
+        { "name": "Vinyl", "qty": "1", "descriptions": ["LP", "Album"] }
+      ],
+      "labels": [
+        { "name": "Dry Lake", "catno": "DL-004" }
+      ],
+      "artists": [
+        { "name": "Cinder Vale", "join": "&" },
+        { "name": "June Atlas", "join": "" }
+      ],
+      "genres": ["Electronic"],
+      "styles": ["Ambient"]
+    }
+  },
+  {
+    "id": 9000003,
+    "instance_id": 9100003,
+    "date_added": "2026-02-19T21:05:00-08:00",
+    "rating": 3,
+    "basic_information": {
+      "id": 9000003,
+      "resource_url": "https://api.discogs.com/releases/9000003",
+      "thumb": "https://i.discogs.com/thumb/9000003.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000003.jpeg",
+      "title": "Paper Kites",
+      "year": 2001,
+      "formats": [
+        { "name": "CD", "qty": "1", "descriptions": ["Album"] }
+      ],
+      "labels": [
+        { "name": "Northline", "catno": "NL-77" }
+      ],
+      "artists": [
+        { "name": "Rowan Pike (6)", "join": "" }
+      ],
+      "genres": ["Folk, World, & Country"],
+      "styles": ["Folk"]
+    }
+  },
+  {
+    "id": 9000004,
+    "instance_id": 9100004,
+    "date_added": "2026-03-02T12:45:00-08:00",
+    "rating": 5,
+    "basic_information": {
+      "id": 9000004,
+      "resource_url": "https://api.discogs.com/releases/9000004",
+      "thumb": "https://i.discogs.com/thumb/9000004.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000004.jpeg",
+      "title": "Second Light",
+      "year": 1988,
+      "formats": [
+        { "name": "Vinyl", "qty": "1", "descriptions": ["LP", "Album"] }
+      ],
+      "labels": [
+        { "name": "Kestrel", "catno": "KES-019" }
+      ],
+      "artists": [
+        { "name": "  Marlow Quay (12)  ", "join": "" }
+      ],
+      "genres": ["Pop"],
+      "styles": ["Synth-pop"]
+    }
+  },
+  {
+    "id": 9000005,
+    "instance_id": 9100005,
+    "date_added": "2026-03-21T08:15:00-07:00",
+    "rating": 0,
+    "basic_information": {
+      "id": 9000005,
+      "resource_url": "https://api.discogs.com/releases/9000005",
+      "thumb": "https://i.discogs.com/thumb/9000005.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000005.jpeg",
+      "title": "  Harbor Lights  ",
+      "year": 1969,
+      "formats": [
+        { "name": "Vinyl", "qty": "1", "descriptions": ["7\"", "Single"] }
+      ],
+      "labels": [
+        { "name": "Copper Wire", "catno": "CW-33" }
+      ],
+      "artists": [
+        { "name": "The Ferrymen", "join": "" }
+      ],
+      "genres": ["Rock"],
+      "styles": ["Garage Rock"]
+    }
+  },
+  {
+    "id": 9000006,
+    "instance_id": 9100006,
+    "date_added": "2026-04-05T17:20:00-07:00",
+    "rating": 2,
+    "basic_information": {
+      "id": 9000006,
+      "resource_url": "https://api.discogs.com/releases/9000006",
+      "thumb": "https://i.discogs.com/thumb/9000006.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000006.jpeg",
+      "title": "Low Country",
+      "year": 2015,
+      "formats": [
+        { "name": "Vinyl", "qty": "2", "descriptions": ["LP", "Album"] }
+      ],
+      "labels": [
+        { "name": "Marsh Sound", "catno": "MS-204" }
+      ],
+      "artists": [
+        { "name": "\u00a0Vera Sol\u00a0", "join": "" }
+      ],
+      "genres": ["Jazz"],
+      "styles": ["Contemporary Jazz"]
+    }
+  },
+  {
+    "id": 9000007,
+    "instance_id": 9100007,
+    "date_added": "2026-04-18T11:00:00-07:00",
+    "rating": 0,
+    "basic_information": {
+      "id": 9000007,
+      "resource_url": "https://api.discogs.com/releases/9000007",
+      "thumb": "https://i.discogs.com/thumb/9000007.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000007.jpeg",
+      "title": "Blue\u00adShift",
+      "year": 2022,
+      "formats": [
+        { "name": "File", "qty": "1", "descriptions": ["MP3", "Album"] }
+      ],
+      "labels": [
+        { "name": "Nightbus", "catno": "NB-011" }
+      ],
+      "artists": [
+        { "name": "Static Harbour", "join": "" }
+      ],
+      "genres": ["Electronic"],
+      "styles": ["Techno"]
+    }
+  },
+  {
+    "id": 9000008,
+    "instance_id": 9100008,
+    "date_added": "2026-05-01T19:40:00-07:00",
+    "rating": 1,
+    "basic_information": {
+      "id": 9000008,
+      "resource_url": "https://api.discogs.com/releases/9000008",
+      "thumb": "https://i.discogs.com/thumb/9000008.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000008.jpeg",
+      "title": "No Year On File",
+      "year": 0,
+      "formats": [
+        { "name": "Vinyl", "qty": "1", "descriptions": ["LP"] }
+      ],
+      "labels": [
+        { "name": "Archive Press", "catno": "AP-000" }
+      ],
+      "artists": [
+        { "name": "Field Recording", "join": "" }
+      ],
+      "genres": ["Stage & Screen"],
+      "styles": ["Soundtrack"]
+    }
+  },
+  {
+    "id": 9000009,
+    "instance_id": 9100009,
+    "date_added": "2026-05-14T07:55:00-07:00",
+    "rating": 4,
+    "basic_information": {
+      "id": 9000009,
+      "resource_url": "https://api.discogs.com/releases/9000009",
+      "thumb": "https://i.discogs.com/thumb/9000009.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000009.jpeg",
+      "title": "Long Meadow",
+      "year": 1996,
+      "formats": [
+        { "name": "Vinyl", "qty": "2", "descriptions": ["LP", "Album", "Compilation"] }
+      ],
+      "labels": [
+        { "name": "  Hedgerow  ", "catno": "  HR-512  " }
+      ],
+      "artists": [
+        { "name": "The Hedgerow Band", "join": "" }
+      ],
+      "genres": ["  Folk, World, & Country  ", "", "   "],
+      "styles": ["  Chamber Folk  "]
+    }
+  },
+  {
+    "id": 9000010,
+    "instance_id": 9100010,
+    "date_added": "2026-06-02T13:10:00-07:00",
+    "rating": 0,
+    "basic_information": {
+      "id": 9000010,
+      "resource_url": "https://api.discogs.com/releases/9000010",
+      "thumb": "https://i.discogs.com/thumb/9000010.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000010.jpeg",
+      "title": "Two Pressings",
+      "year": 2010,
+      "formats": [
+        { "name": "Vinyl", "qty": "1", "descriptions": ["LP", "Album"] },
+        { "name": "CD", "qty": "1", "descriptions": ["Album"] }
+      ],
+      "labels": [
+        { "name": "Split Decision", "catno": "SD-401" }
+      ],
+      "artists": [
+        { "name": "Twin Press", "join": "" }
+      ],
+      "genres": ["Hip Hop"],
+      "styles": ["Instrumental"]
+    }
+  },
+  {
+    "id": 9000011,
+    "instance_id": 9100011,
+    "date_added": "2026-06-27T16:30:00-07:00",
+    "rating": 3,
+    "basic_information": {
+      "id": 0,
+      "resource_url": "https://api.discogs.com/releases/9000011",
+      "thumb": "https://i.discogs.com/thumb/9000011.jpeg",
+      "cover_image": "https://i.discogs.com/cover/9000011.jpeg",
+      "title": "Top Level ID Missing",
+      "year": 1983,
+      "formats": [
+        { "name": "Vinyl", "qty": "1", "descriptions": ["LP", "Album"] }
+      ],
+      "labels": [
+        { "name": "Fallback", "catno": "FB-11" }
+      ],
+      "artists": [
+        { "name": "Release ID", "join": "" }
+      ],
+      "genres": ["Reggae"],
+      "styles": ["Dub"]
+    }
+  },
+  {
+    "id": 9000012,
+    "instance_id": 9100012,
+    "date_added": "2026-07-09T22:25:00-07:00",
+    "rating": 0,
+    "basic_information": {
+      "id": 9000012,
+      "resource_url": "https://api.discogs.com/releases/9000012",
+      "thumb": "https://i.discogs.com/thumb/9000012.jpeg",
+      "cover_image": "",
+      "title": "Thumbnail Only",
+      "year": 2005,
+      "formats": [
+        { "name": "Vinyl", "qty": "1", "descriptions": ["LP", "Album"] }
+      ],
+      "labels": [
+        { "name": "No Sleeve", "catno": "NS-7" }
+      ],
+      "artists": [
+        { "name": "Cover Fallback", "join": "" }
+      ],
+      "genres": ["Funk, Soul"],
+      "styles": ["Deep Funk"]
+    }
+  }
+]

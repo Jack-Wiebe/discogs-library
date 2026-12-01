@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-view="grid" data-sort="artist" data-dir="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discogs Library</title>
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/app.css">
+<script>
+(function () {
+  try {
+    document.documentElement.dataset.view = localStorage.getItem("lib.view") || "grid";
+    document.documentElement.dataset.sort = localStorage.getItem("lib.sort") || "artist";
+    document.documentElement.dataset.dir = localStorage.getItem("lib.dir") || "auto";
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div class="cabinet">
+
+  <header class="panel">
+    <div class="brand">
+      <span class="brand__model">Discogs</span>
+      <span class="brand__name">Library</span>
+    </div>
+
+    <div class="controls">
+      <label class="search">
+        <span class="sr-only">Search by artist or title</span>
+        <input type="search" id="q" placeholder="Search artist or title" autocomplete="off" spellcheck="false">
+      </label>
+
+      <div class="rocker" id="view" role="switch" tabindex="0" aria-checked="true"
+           aria-label="Switch between grid and list view">
+        <span class="rocker__label rocker__label--grid">Grid</span>
+        <span class="rocker__track"><span class="rocker__thumb"></span></span>
+        <span class="rocker__label rocker__label--list">List</span>
+      </div>
+    </div>
+
+    <div class="trim" aria-hidden="true"></div>
+  </header>
+
+  <nav class="sortbar" aria-label="Sort the library">
+    <div class="sortbar__keys">
+      <button type="button" class="key" data-sort="artist" aria-pressed="true">Artist</button>
+      <button type="button" class="key" data-sort="title" aria-pressed="false">Title</button>
+      <button type="button" class="key" data-sort="year" aria-pressed="false">Year</button>
+      <button type="button" class="key" data-sort="genre" aria-pressed="false">Genre</button>
+    </div>
+    <p class="count"><b id="shown">{{.Count}}</b>&thinsp;/&thinsp;{{.Count}}<span class="count__unit">&thinsp;records</span></p>
+  </nav>
+
+  <main class="stage">
+    {{if .Records}}
+    <ul class="grid" id="records">
+      {{range .Records}}
+      <li class="card"
+          data-artist="{{.Artist}}" data-title="{{.Title}}"
+          data-year="{{.DataYear}}" data-genre="{{.PrimaryGenre}}">
+        <button type="button" class="card__hit" aria-haspopup="dialog">
+          <span class="card__well">
+            <img src="/art/{{.ReleaseID}}" alt="" width="600" height="600" loading="lazy" decoding="async">
+          </span>
+          <span class="card__info">
+            <span class="card__artist">{{.Artist}}</span>
+            <span class="card__title">{{.Title}}</span>
+            <span class="card__year">{{.Year}}</span>
+          </span>
+        </button>
+
+        <template id="{{.DetailID}}">
+          <div class="detail__grid">
+            <div class="detail__art">
+              <img src="/art/{{.ReleaseID}}" alt="Cover art: {{.Artist}}, {{.Title}}" width="600" height="600">
+            </div>
+            <div class="detail__meta">
+              <button type="button" class="detail__close" aria-label="Close details">&times;</button>
+              <p class="detail__artist">{{.Artist}}</p>
+              <h2 class="detail__title" id="detail-title">{{.Title}}</h2>
+              <p class="detail__line">
+                {{if .Format}}<span>{{.Format}}</span>{{end}}
+                {{if .Label}}<span>{{.Label}}</span>{{end}}
+                {{if .Catno}}<span>{{.Catno}}</span>{{end}}
+              </p>
+              {{if or .Genres .Styles}}
+              <ul class="chips">
+                {{range .Genres}}<li class="chip chip--genre">{{.}}</li>{{end}}
+                {{range .Styles}}<li class="chip">{{.}}</li>{{end}}
+              </ul>
+              {{end}}
+              <dl class="facts">
+                {{if .Rating}}<div class="fact"><dt>Rated</dt><dd>{{.Rating}} / 5</dd></div>{{end}}
+                {{if .Year}}<div class="fact"><dt>Released</dt><dd>{{.Year}}</dd></div>{{end}}
+              </dl>
+              <a class="detail__link" href="{{.DiscogsURL}}" target="_blank" rel="noopener noreferrer">View on Discogs</a>
+            </div>
+          </div>
+        </template>
+      </li>
+      {{end}}
+    </ul>
+    {{else}}
+    <div class="empty">
+      <p class="empty__title">Nothing synced yet</p>
+      <p class="empty__body">Press <b>Sync library</b> to pull the collection from Discogs.</p>
+    </div>
+    {{end}}
+
+    <p class="empty empty--filtered" id="filtered" hidden>No records match your search.</p>
+  </main>
+
+  <footer class="spec">
+    <span class="spec__item"><b>{{.Count}}</b> records</span>
+    <span class="spec__item" id="synced">{{if .HasSynced}}Last refreshed <b>{{.SyncedAt}}</b>{{else}}Not yet refreshed{{end}}</span>
+    <button type="button" class="sync" id="sync" data-state="idle">
+      <span class="sync__led" aria-hidden="true"></span>
+      <span class="sync__label">Sync library</span>
+    </button>
+    <span class="spec__item spec__item--status" id="sync-state" data-state="{{.SyncState}}"></span>
+    {{if .SyncError}}
+    <span class="spec__item spec__item--error" id="sync-error">Last sync failed: {{.SyncError}}</span>
+    {{else}}
+    <span class="spec__item spec__item--error" id="sync-error" hidden></span>
+    {{end}}
+  </footer>
+
+</div>
+
+<dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
