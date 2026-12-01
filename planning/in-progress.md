@@ -1,5 +1,40 @@
 # In progress
 
+## T-5 · Move the entrypoint to the repo root
+
+Status: implemented, awaiting confirmation
+Branch: `main`, HEAD `798772d`
+
+### Decisions (user-confirmed)
+
+- `main.go` and `main_test.go` move out of `cmd/server/` to the repo root, so `go run .` works from the main directory. The user runs from the root and does not want the `cmd/` layout.
+- Move the live snapshot `cmd/server/data/` → `./data/` so the default `-data ./data` finds the 69 records and 69 covers with no resync.
+- Delete the stale `cmd/server/server.exe` (11.5 MB, gitignored) so `cmd/` disappears entirely.
+- Do **not** add an upward `.env` walk — with `main.go` at the root, cwd and `.env` coincide on every launch.
+
+### Cause
+
+`loadDotEnv(".env")` resolves against the process working directory. Launched from `cmd/server` there was no `.env`, so the server refused to start with `DISCOGS_USER is not set`. The file was never missing — the lookup was cwd-dependent.
+
+### Plan (approved)
+
+1. Move `cmd/server/main.go` → `./main.go`, `cmd/server/main_test.go` → `./main_test.go`. Package stays `package main`; imports unchanged; `internal/` stays importable because that rule is rooted at the module root, not the package.
+2. Move `cmd/server/data/` → `./data/`.
+3. Delete `cmd/server/server.exe`, then the empty `cmd/`.
+4. `.gitignore`: drop `/cmd/server/data/` (path gone), keep `/data/`, `.env`, `*.exe`.
+5. The fatal now prints the absolute path it searched.
+6. Doc comments follow the binary: `Command server` → `Command discogs-library`, `DISCOGS_USER=alice ./server` → `go run .`.
+
+### History
+
+- Moves and deletions done with filesystem operations only — no git commands run. Git reports the two `.go` files as deletions plus untracked additions; staging will record them as renames.
+- `gofmt -l .`, `go vet ./...`, `go build ./...` clean; **74 tests** pass, root package now reported as `discogs-library` instead of `discogs-library/cmd/server`.
+- `go run .` from the repo root serves on 127.0.0.1:8104 and logs `for "jack.b.wiebe"` — loaded from `.env`.
+- Negative: `.env` absent → exit code **1** with `DISCOGS_USER is not set: add it to C:\Users\Jack\Documents\workspace\Go\discogs-library\.env (see .env.example) or export it`.
+- Data intact after the move: `./data/collection.json` plus 69 covers; `./data/` correctly ignored.
+
+---
+
 ## T-4 · Move DISCOGS_USER out of source into .env
 
 Status: implemented, awaiting confirmation

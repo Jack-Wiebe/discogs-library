@@ -1,4 +1,4 @@
-// Command server runs the Discogs Library: one page, one collection, LAN only.
+// Command discogs-library runs the Discogs Library: one page, one collection, LAN only.
 package main
 
 import (
@@ -35,7 +35,11 @@ func main() {
 	flag.Parse()
 
 	if *user == "" {
-		log.Fatal("DISCOGS_USER is not set: add it to .env (see .env.example) or export it")
+		abs, err := filepath.Abs(".env")
+		if err != nil {
+			abs = ".env"
+		}
+		log.Fatalf("DISCOGS_USER is not set: add it to %s (see .env.example) or export it", abs)
 	}
 
 	dataDir := *data
@@ -115,7 +119,7 @@ func envOr(key, fallback string) string {
 }
 
 // loadDotEnv fills in variables from a .env file, leaving anything already
-// in the environment untouched so `DISCOGS_USER=alice ./server` still wins.
+// in the environment untouched so `DISCOGS_USER=alice go run .` still wins.
 // A missing file is not an error: reading config out of the shell is the
 // other supported way to run this.
 func loadDotEnv(path string) {

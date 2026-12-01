@@ -1,5 +1,4 @@
 /data/
-/cmd/server/data/
 .env
 *.exe
 *.test

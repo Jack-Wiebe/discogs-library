@@ -24,7 +24,7 @@ Use `/workflow` as the default entrypoint for project work.
 ## Approval, files, and Git
 
 - Keep the user in control of design and scope. A material scope change needs a new plan and approval.
-- Do not stage, commit, create or switch branches/worktrees, stash, rebase, merge, or push unless the user explicitly authorizes that specific Git action. Inspect Git state read-only. Pause if the current branch is protected or the default branch.
+- **Never run a Git mutation or a database migration.** Hard rule with no permission escape hatch: the user always performs both manually. A Git mutation is any command that writes to `.git/` or the working tree — `add`, `commit`, `restore`, `checkout`, `switch`, `reset`, `rebase`, `merge`, `stash`, `push`, `pull`, `fetch`, `tag`, `branch`, `clean`, `cherry-pick`, `revert`, `mv`, `rm`, `config`, `worktree`, `update-ref`, `apply`, or editing anything under `.git/`. If a command's effect on `.git/` is unclear, do not run it — ask. Read-only inspection is expected and encouraged: `status`, `log`, `diff`, `show`, `ls-files`, `check-ignore`, `cat-file`, `describe`, `ls-remote`, `remote -v`, and the list-only forms of `branch`, `tag`, and `worktree`. Hand over a suggested commit message instead of making the commit. Database migrations follow the same rule: this store is a JSON file today so none exist, but any introduced later are run by the user alone.
 - Do not silently create planning, glossary, ADR, research, or other project files. Get approval when the workflow calls for a new file.
 - When a request is a multi-session build, keep the approved spec and child slices within the local planning layout. Do not create hosted tickets.
 
